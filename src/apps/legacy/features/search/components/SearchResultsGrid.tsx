@@ -7,7 +7,6 @@ import React, { type FC, useCallback, useEffect, useMemo, useRef, useState } fro
 
 import cardBuilder from 'components/cardbuilder/cardBuilder';
 import globalize from 'lib/globalize';
-import * as userSettings from 'scripts/settings/userSettings';
 import type { CardOptions } from 'types/cardOptions';
 import 'elements/emby-itemscontainer/emby-itemscontainer';
 
@@ -15,6 +14,9 @@ import 'elements/emby-itemscontainer/emby-itemscontainer';
 const ITEMS_CONTAINER_HTML = {
     __html: '<div is="emby-itemscontainer" class="itemsContainer vertical-wrap padded-left padded-right"></div>'
 };
+
+/** Number of cards shown per page in each search result section */
+const SEARCH_PAGE_SIZE = 30;
 
 interface SearchResultsGridProps {
     title?: string;
@@ -30,8 +32,7 @@ const SearchResultsGrid: FC<SearchResultsGridProps> = ({ title, items = [], card
     const containerRef = useRef<HTMLDivElement>(null);
     const [startIndex, setStartIndex] = useState(0);
 
-    // Uses the same page size setting as the library views (0 disables paging)
-    const pageSize = userSettings.libraryPageSize(undefined) || items.length;
+    const pageSize = SEARCH_PAGE_SIZE;
     const total = items.length;
     const isPagingRequired = pageSize < total;
 
