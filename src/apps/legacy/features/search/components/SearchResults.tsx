@@ -2,6 +2,7 @@ import React, { type FC } from 'react';
 import { useSearchItems } from '../api/useSearchItems';
 import globalize from 'lib/globalize';
 import Loading from 'components/loading/LoadingComponent';
+import SearchResultsGrid from './SearchResultsGrid';
 import SearchResultsRow from './SearchResultsRow';
 import { CardShape } from 'components/cardbuilder/utils/shape';
 import layoutManager from 'components/layoutManager';
@@ -70,6 +71,15 @@ const SearchResults: FC<SearchResultsProps> = ({
 
         if (isGrid) {
             cardOptions.shape = toGridShape(cardOptions.shape);
+
+            return (
+                <SearchResultsGrid
+                    key={`${section.title}-${index}`}
+                    title={globalize.translate(section.title)}
+                    items={section.items}
+                    cardOptions={cardOptions}
+                />
+            );
         }
 
         return (
@@ -78,7 +88,6 @@ const SearchResults: FC<SearchResultsProps> = ({
                 title={globalize.translate(section.title)}
                 items={section.items}
                 cardOptions={cardOptions}
-                isGrid={isGrid}
             />
         );
     };

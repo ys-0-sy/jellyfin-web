@@ -1,7 +1,8 @@
 import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields';
 
 export const QUERY_OPTIONS = {
-    limit: 100,
+    // Fetch enough results for the paged search grid
+    limit: 800,
     fields: [
         ItemFields.PrimaryImageAspectRatio,
         ItemFields.CanDelete,
