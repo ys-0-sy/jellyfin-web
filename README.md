@@ -1,3 +1,9 @@
+> **Fork note (ys-0-sy):** based on upstream `master` with these customizations:
+> - Movies / TV shows / mixed libraries get a **People** tab (modern layout).
+> - Search results render as a wrapping card grid like library views instead of horizontal rows (non-TV layouts).
+>
+> Build with `npm ci && npm run build:production`, then serve `dist/` as the server's web directory.
+
 <h1 align="center">Jellyfin Web</h1>
 <h3 align="center">Part of the <a href="https://jellyfin.org">Jellyfin Project</a></h3>
 
