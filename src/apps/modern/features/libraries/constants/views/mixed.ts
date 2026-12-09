@@ -49,12 +49,19 @@ const playlistsTabContent: LibraryTabContent = {
     itemType: [BaseItemKind.Playlist]
 };
 
+const personsTabContent: LibraryTabContent = {
+    viewType: LibraryTab.Persons,
+    collectionType: null,
+    isBtnSortEnabled: false
+};
+
 const mixedViews: Record<number, LibraryTabContent> = {
     0: foldersTabContent,
     1: suggestionsTabContent,
     2: mixedTabContent,
     3: collectionsTabContent,
-    4: playlistsTabContent
+    4: playlistsTabContent,
+    5: personsTabContent
 };
 
 export default mixedViews;

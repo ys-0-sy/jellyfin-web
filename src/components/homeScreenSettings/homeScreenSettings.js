@@ -80,6 +80,10 @@ function getLandingScreenOptions(type) {
             {
                 name: globalize.translate('Playlists'),
                 value: LibraryTab.Playlists
+            },
+            {
+                name: globalize.translate('People'),
+                value: LibraryTab.Persons
             }
         );
     } else if (type === 'tvshows') {
@@ -116,6 +120,10 @@ function getLandingScreenOptions(type) {
             {
                 name: globalize.translate('Playlists'),
                 value: LibraryTab.Playlists
+            },
+            {
+                name: globalize.translate('People'),
+                value: LibraryTab.Persons
             }
         );
     } else if (type === 'music') {
