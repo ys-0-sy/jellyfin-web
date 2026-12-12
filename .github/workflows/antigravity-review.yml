@@ -1,0 +1,46 @@
+# Antigravity PR review (fallback reviewer when Codex usage is exhausted).
+# Runs only on demand: add the label "antigravity-review" to a PR.
+# Requires the repository secret GEMINI_API_KEY (Google AI Studio key).
+name: Antigravity PR Review
+
+on:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: antigravity-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  review:
+    name: Antigravity review
+    if: >-
+      github.event.label.name == 'antigravity-review' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run Antigravity PR reviewer
+        uses: glaforge/antigravity-pr-reviewer@v1
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Remove trigger label so it can be re-applied
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X DELETE \
+            "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/antigravity-review" \
+            || true
