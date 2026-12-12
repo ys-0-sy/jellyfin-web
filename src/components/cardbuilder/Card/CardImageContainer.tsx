@@ -5,6 +5,7 @@ import useIndicator from 'components/indicators/useIndicator';
 import RefreshIndicator from 'elements/emby-itemrefreshindicator/RefreshIndicator';
 import Media from '../../common/Media';
 import CardInnerFooter from './CardInnerFooter';
+import { getRuntimeBadgeText } from '../utils/runtimeBadge';
 
 import { ItemKind } from 'types/base/models/item-kind';
 import type { ItemDto } from 'types/base/models/item-dto';
@@ -30,6 +31,7 @@ const CardImageContainer: FC<CardImageContainerProps> = ({
     forceName
 }) => {
     const indicator = useIndicator(item);
+    const runtimeBadgeText = cardOptions.showRuntimeBadge !== false ? getRuntimeBadgeText(item) : undefined;
     const cardImageClass = classNames(
         'cardImageContainer',
         { coveredImage: coveredImage },
@@ -62,6 +64,10 @@ const CardImageContainer: FC<CardImageContainerProps> = ({
             )}
 
             <Media item={item} imgUrl={imgUrl} blurhash={blurhash} imageType={cardOptions.imageType} />
+
+            {runtimeBadgeText && (
+                <div className='cardRuntimeBadge'>{runtimeBadgeText}</div>
+            )}
 
             {overlayText && (
                 <CardInnerFooter

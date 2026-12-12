@@ -1,8 +1,13 @@
 > **Fork note (ys-0-sy):** based on upstream `master` with these customizations:
 > - Movies / TV shows / mixed libraries get a **People** tab (modern layout).
 > - Search results render as a wrapping card grid like library views instead of horizontal rows (non-TV layouts).
+> - Video browsing: hovering a video card plays a preview from its trickplay images, cards show the runtime,
+>   and movie / video libraries default to a denser newest-first grid of landscape thumbnails with two-line titles.
+> - One-click sort chips (newest, most played, top rated, release date, random) and genre / tag filter chips above video libraries.
+> - Video details pages show a grid of related videos, more videos with the lead actor, and tags as clickable chips.
 >
 > Build with `npm ci && npm run build:production`, then serve `dist/` as the server's web directory.
+> Deployment steps for a Proxmox VE LXC: [docs/custom-deploy.ja.md](docs/custom-deploy.ja.md).
 
 <h1 align="center">Jellyfin Web</h1>
 <h3 align="center">Part of the <a href="https://jellyfin.org">Jellyfin Project</a></h3>

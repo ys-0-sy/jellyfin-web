@@ -1945,5 +1945,12 @@
     "LabelPlayerSizes": "プレーヤーサイズ",
     "LabelPlaybackQuality": "フレームドロップ・破損",
     "AudioLanguages": "音声言語",
-    "SubtitleLanguages": "字幕言語"
+    "SubtitleLanguages": "字幕言語",
+    "HeaderRelatedVideos": "関連動画",
+    "MoreWithPerson": "{0} の他の作品",
+    "QuickSortNewest": "新着",
+    "QuickSortPopular": "よく再生",
+    "QuickSortTopRated": "高評価",
+    "QuickSortReleased": "公開日",
+    "QuickSortRandom": "ランダム"
 }
