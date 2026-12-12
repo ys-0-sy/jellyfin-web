@@ -42,6 +42,7 @@ import {
 } from './utils/builder';
 import { getBackdropShape, getPortraitShape, getSquareShape } from './utils/shape';
 import { getCardImageUrl } from './utils/url';
+import { getRuntimeBadgeText } from './utils/runtimeBadge';
 
 const enableFocusTransform = !browser.slow && !browser.edge;
 
@@ -920,6 +921,13 @@ function buildCard(index, item, apiClient, options) {
 
         if (indicatorsHtml) {
             cardImageContainerOpen += '<div class="cardIndicators">' + indicatorsHtml + '</div>';
+        }
+    }
+
+    if (options.showRuntimeBadge !== false) {
+        const runtimeBadgeText = getRuntimeBadgeText(item);
+        if (runtimeBadgeText) {
+            cardImageContainerOpen += '<div class="cardRuntimeBadge">' + escapeHtml(runtimeBadgeText) + '</div>';
         }
     }
 

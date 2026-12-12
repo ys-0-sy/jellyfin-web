@@ -1,0 +1,69 @@
+// Denser video grid for library views: more landscape thumbnails per row and
+// two-line titles, so long video titles stay readable.
+.denseCardGrid {
+    > .backdropCard {
+        width: 50%;
+    }
+
+    > .portraitCard {
+        width: 33.333%;
+    }
+
+    .cardText-first {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        line-height: 1.35;
+        min-height: 2.7em;
+    }
+}
+
+@media (min-width: 43.75em) {
+    .denseCardGrid {
+        > .backdropCard {
+            width: 33.333%;
+        }
+
+        > .portraitCard {
+            width: 25%;
+        }
+    }
+}
+
+@media (min-width: 62.5em) {
+    .denseCardGrid {
+        > .backdropCard {
+            width: 25%;
+        }
+
+        > .portraitCard {
+            width: 16.666%;
+        }
+    }
+}
+
+@media (min-width: 87.5em) {
+    .denseCardGrid {
+        > .backdropCard {
+            width: 20%;
+        }
+
+        > .portraitCard {
+            width: 12.5%;
+        }
+    }
+}
+
+@media (min-width: 120em) {
+    .denseCardGrid {
+        > .backdropCard {
+            width: 16.666%;
+        }
+
+        > .portraitCard {
+            width: 10%;
+        }
+    }
+}

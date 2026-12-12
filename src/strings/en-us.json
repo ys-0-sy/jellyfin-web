@@ -1947,5 +1947,12 @@
     "LabelPlayerSizes": "Player sizes",
     "LabelPlaybackQuality": "Frame dropped / corrupted",
     "AudioLanguages": "Audio languages",
-    "SubtitleLanguages": "Subtitle languages"
+    "SubtitleLanguages": "Subtitle languages",
+    "HeaderRelatedVideos": "Related Videos",
+    "MoreWithPerson": "More with {0}",
+    "QuickSortNewest": "Newest",
+    "QuickSortPopular": "Most played",
+    "QuickSortTopRated": "Top rated",
+    "QuickSortReleased": "Release date",
+    "QuickSortRandom": "Random"
 }

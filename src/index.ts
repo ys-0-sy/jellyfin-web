@@ -30,6 +30,7 @@ import Events from '@/utils/events';
 import { updateApiClientSdk } from '@/lib/jellyfin-apiclient/utils/compat';
 import { unregisterServiceWorkers } from '@/utils/serviceWorker';
 import { initializeServerConnections } from '@/scripts/serverNotifications';
+import { initCardHoverPreview } from '@/scripts/cardHoverPreview';
 
 import RootApp from '@/RootApp';
 
@@ -131,6 +132,9 @@ build: ${__JF_BUILD_VERSION__}`);
 
     // Start server notifications
     initializeServerConnections();
+
+    // Preview videos with trickplay images when hovering over cards
+    initCardHoverPreview();
 
     // Render the app
     await renderApp();

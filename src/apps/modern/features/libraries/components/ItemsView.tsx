@@ -5,7 +5,7 @@ import classNames from 'classnames';
 import React, { type FC, SetStateAction, useCallback, useMemo } from 'react';
 
 import { useLibrary } from 'apps/modern/features/libraries/hooks/useLibrary';
-import { getDefaultLibraryViewSettings } from 'apps/modern/features/libraries/utils/settings';
+import { getDefaultLibraryViewSettings, VIDEO_BROWSE_VIEWS } from 'apps/modern/features/libraries/utils/settings';
 import Cards from 'components/cardbuilder/Card/Cards';
 import { CardShape } from 'components/cardbuilder/utils/shape';
 import NoItemsMessage from 'components/common/NoItemsMessage';
@@ -20,6 +20,8 @@ import { LibraryTab } from 'types/libraryTab';
 import type { ListOptions } from 'types/listOptions';
 
 import AlphabetPicker from './AlphabetPicker';
+import QuickBrowseBar from './QuickBrowseBar';
+import 'components/cardbuilder/denseCardGrid.scss';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 const ItemsView: FC = () => {
@@ -38,7 +40,8 @@ const ItemsView: FC = () => {
         () => setViewSettings ?? ((action: SetStateAction<LibraryViewSettings>) => { /* no-op */ }),
         [setViewSettings]
     );
-    const { isAlphabetPickerEnabled, noItemsMessage } = content ?? {};
+    const { isAlphabetPickerEnabled, isBtnFilterEnabled, itemType, noItemsMessage } = content ?? {};
+    const isVideoBrowseView = VIDEO_BROWSE_VIEWS.includes(viewType);
     // Check if the alphabet picker will fit in the current viewport
     const isAlphabetPickerSupported = useMediaQuery(t => [
         // Extra small screens have no padding around letters but larger AppBar
@@ -104,7 +107,7 @@ const ItemsView: FC = () => {
             showTitle: libraryViewSettings.ShowTitle,
             showYear: libraryViewSettings.ShowYear,
             cardLayout: libraryViewSettings.CardLayout,
-            centerText: true,
+            centerText: !isVideoBrowseView,
             context: collectionType,
             coverImage: true,
             preferThumb,
@@ -153,7 +156,8 @@ const ItemsView: FC = () => {
         collectionType,
         allViewsQueryKey,
         serverId,
-        viewType
+        viewType,
+        isVideoBrowseView
     ]);
 
     const getItems = useCallback(() => {
@@ -197,11 +201,23 @@ const ItemsView: FC = () => {
         'padded-left padded-right',
         libraryViewSettings.ViewMode === ViewMode.ListView ?
             'vertical-list' :
-            'vertical-wrap'
+            'vertical-wrap',
+        {
+            denseCardGrid: isVideoBrowseView && libraryViewSettings.ViewMode !== ViewMode.ListView
+        }
     );
 
     return (
         <Box className='padded-bottom-page'>
+            {isVideoBrowseView && isBtnFilterEnabled && (
+                <QuickBrowseBar
+                    parentId={parentId}
+                    itemType={itemType ?? []}
+                    libraryViewSettings={libraryViewSettings}
+                    setLibraryViewSettings={setLibraryViewSettings}
+                />
+            )}
+
             {isAlphabetPickerSupported && isAlphabetPickerEnabled && hasSortName && (
                 <AlphabetPicker
                     value={libraryViewSettings.Alphabet}

@@ -41,6 +41,8 @@ export interface CardOptions {
     showChannelName?: boolean;
     showTitle?: boolean | string;
     showYear?: boolean | string;
+    /** Show the runtime of video items on the card image (default true) */
+    showRuntimeBadge?: boolean;
     showDetailsMenu?: boolean;
     missingIndicator?: boolean;
     showLocationTypeIndicator?: boolean;

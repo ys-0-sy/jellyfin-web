@@ -53,6 +53,8 @@ import 'elements/emby-scroller/emby-scroller';
 import 'elements/emby-select/emby-select';
 
 import 'styles/scrollstyles.scss';
+import 'components/cardbuilder/denseCardGrid.scss';
+import './itemTags.scss';
 
 /** Item types that use a list view for their children. */
 const LIST_VIEW_TYPES = [
@@ -1035,6 +1037,7 @@ function renderDetails(page, instance, item, apiClient, context) {
 
     renderItemCollections(page, item, apiClient, context);
     renderSimilarItems(page, item, context);
+    renderMoreFromPerson(page, item, apiClient, context);
     renderMoreFromSeason(page, item, apiClient);
     renderMoreFromArtist(page, item, apiClient);
     renderChannelGuide(page, apiClient, item);
@@ -1240,8 +1243,116 @@ function renderItemCollections(page, item, apiClient, context) {
         });
 }
 
+/** Video item types whose related items are shown as a thumbnail grid */
+const RELATED_VIDEO_TYPES = ['Movie', 'Video', 'MusicVideo', 'Trailer'];
+
+/** Card options for the thumbnail grids under a video's details */
+function getVideoGridCardOptions(context) {
+    return {
+        shape: 'backdrop',
+        preferThumb: true,
+        inheritThumb: false,
+        showTitle: true,
+        showParentTitle: false,
+        centerText: false,
+        overlayText: false,
+        overlayPlayButton: true,
+        showDetailsMenu: true,
+        lazy: true,
+        context
+    };
+}
+
+function renderRelatedVideos(page, item, context) {
+    const section = page.querySelector('#relatedVideosCollapsible');
+    if (!section) return;
+
+    const apiClient = ServerConnections.getApiClient(item.ServerId);
+    apiClient.getSimilarItems(item.Id, {
+        userId: apiClient.getCurrentUserId(),
+        limit: 24,
+        fields: 'PrimaryImageAspectRatio,CanDelete'
+    }).then(function (result) {
+        if (!result.Items.length) {
+            section.classList.add('hide');
+            return;
+        }
+
+        section.classList.remove('hide');
+        const content = section.querySelector('.relatedVideosContent');
+        content.innerHTML = cardBuilder.getCardsHtml({
+            ...getVideoGridCardOptions(context),
+            items: result.Items
+        });
+        imageLoader.lazyChildren(content);
+    }).catch(function (err) {
+        console.error('[renderRelatedVideos] failed to load related videos', err);
+        section.classList.add('hide');
+    });
+}
+
+/** Other videos with the item's first credited person, such as the lead actor */
+function renderMoreFromPerson(page, item, apiClient, context) {
+    const section = page.querySelector('#personItemsCollapsible');
+    if (!section) return;
+
+    const people = item.People || [];
+    const person = people.find(p => p.Type === PersonKind.Actor) || people[0];
+
+    if (!RELATED_VIDEO_TYPES.includes(item.Type) || !person?.Id) {
+        section.classList.add('hide');
+        return;
+    }
+
+    apiClient.getItems(apiClient.getCurrentUserId(), {
+        PersonIds: person.Id,
+        IncludeItemTypes: item.Type,
+        Recursive: true,
+        ExcludeItemIds: item.Id,
+        SortBy: 'DateCreated,SortName',
+        SortOrder: 'Descending',
+        Limit: 12,
+        Fields: 'PrimaryImageAspectRatio,CanDelete'
+    }).then(function (result) {
+        if (!result.Items.length) {
+            section.classList.add('hide');
+            return;
+        }
+
+        section.classList.remove('hide');
+        const title = section.querySelector('.personItemsTitle');
+        title.textContent = globalize.translate('MoreWithPerson', person.Name);
+        title.setAttribute('href', appRouter.getRouteUrl({
+            Id: person.Id,
+            Name: person.Name,
+            Type: 'Person',
+            ServerId: item.ServerId
+        }, { serverId: item.ServerId }));
+
+        const content = section.querySelector('.personItemsContent');
+        content.innerHTML = cardBuilder.getCardsHtml({
+            ...getVideoGridCardOptions(context),
+            items: result.Items
+        });
+        imageLoader.lazyChildren(content);
+    }).catch(function (err) {
+        console.error('[renderMoreFromPerson] failed to load items', err);
+        section.classList.add('hide');
+    });
+}
+
 function renderSimilarItems(page, item, context) {
     const similarCollapsible = page.querySelector('#similarCollapsible');
+    const relatedVideosCollapsible = page.querySelector('#relatedVideosCollapsible');
+
+    // Videos get a larger thumbnail grid of related videos instead of the default row
+    if (RELATED_VIDEO_TYPES.includes(item.Type) && !layoutManager.tv) {
+        similarCollapsible?.classList.add('hide');
+        renderRelatedVideos(page, item, context);
+        return;
+    }
+
+    relatedVideosCollapsible?.classList.add('hide');
 
     if (similarCollapsible) {
         if (item.Type != 'Movie' && item.Type != 'Trailer' && item.Type != 'Series' && item.Type != 'Program' && item.Type != 'Recording' && item.Type != 'MusicAlbum' && item.Type != 'MusicArtist' && item.Type != 'Playlist' && item.Type != 'Audio') {
@@ -1333,14 +1444,14 @@ function renderTags(page, item) {
             serverId: item.ServerId
         });
         tagElements.push(
-            `<a href="${href}" class="button-link" is="emby-linkbutton">`
-            + escapeHtml(tag)
+            `<a href="${href}" class="button-link itemTagChip" is="emby-linkbutton">`
+            + '#' + escapeHtml(tag)
             + '</a>'
         );
     });
 
     if (tagElements.length) {
-        itemTags.innerHTML = globalize.translate('TagsValue', tagElements.join(', '));
+        itemTags.innerHTML = tagElements.join('');
         itemTags.classList.remove('hide');
     } else {
         itemTags.innerHTML = '';
